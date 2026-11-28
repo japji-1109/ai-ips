@@ -1,0 +1,62 @@
+# ===========================================================================
+# AI-IPS Backend — Application Configuration
+# ===========================================================================
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-ips-backend
+
+  # Jackson serialization defaults
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+# ---------------------------------------------------------------------------
+# Firebase
+# ---------------------------------------------------------------------------
+firebase:
+  credentials:
+    path: ${FIREBASE_CREDENTIALS_PATH:firebase-service-account.json}
+    json: ${FIREBASE_CREDENTIALS_JSON:}
+  project-id: ${FIREBASE_PROJECT_ID:your-firebase-project-id}
+  storage-bucket: ${FIREBASE_STORAGE_BUCKET:your-firebase-project-id.appspot.com}
+
+# ---------------------------------------------------------------------------
+# OpenAPI / Swagger UI
+# ---------------------------------------------------------------------------
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+
+# ---------------------------------------------------------------------------
+# CORS
+# ---------------------------------------------------------------------------
+cors:
+  allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+
+# ---------------------------------------------------------------------------
+# AI Evaluation (optional external Gemini API key)
+# ---------------------------------------------------------------------------
+ai:
+  api-key: ${AI_API_KEY:}
+  model: ${AI_MODEL:gemini-2.0-flash}
+
+# ---------------------------------------------------------------------------
+# Logging
+# ---------------------------------------------------------------------------
+logging:
+  level:
+    root: INFO
+    com.aiips: DEBUG
+    org.springframework.security: INFO
+    com.google.cloud: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} — %msg%n"
