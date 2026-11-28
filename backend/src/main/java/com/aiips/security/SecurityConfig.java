@@ -36,6 +36,8 @@ public class SecurityConfig {
                         exceptions.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
+                                "/",
+                                "/api/health",
                                 "/api/auth/register",
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
